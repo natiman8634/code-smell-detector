@@ -5,28 +5,10 @@ import { analyzeCode } from "./analyzer/index.js";
 import { suggestRefactoring } from "./ai/refactor.js";
 
 const app = express();
-const PORT = 5000;
+const PORT = Number(process.env.PORT) || 5000;
 
-const allowedOrigins = new Set(
-  ["http://localhost:5173", ...(process.env.FRONTEND_URL ?? "").split(",")]
-    .map((origin) => origin.trim())
-    .filter(Boolean),
-);
-
-const apiCors = cors({
-  origin(origin, callback) {
-    if (!origin || allowedOrigins.has(origin)) {
-      callback(null, true);
-      return;
-    }
-    callback(null, false);
-  },
-});
-
+app.use(cors());
 app.use(express.json({ limit: "1mb" }));
-
-app.use("/api/analyze", apiCors);
-app.use("/api/refactor", apiCors);
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", message: "Code Smell Detector API is running" });

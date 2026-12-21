@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Code2, Copy, Sparkles } from "lucide-react";
 import type { CodeSmell, SmellSeverity } from "../types";
 
@@ -23,8 +23,19 @@ export function SmellList({ sourceCode, smells }: SmellListProps) {
   const [fixes, setFixes] = useState<Record<string, RefactorSuggestion>>({});
   const [fixErrors, setFixErrors] = useState<Record<string, string>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const versionRef = useRef(0);
+
+  // Clear old suggestions when the code or the analysis changes.
+  useEffect(() => {
+    versionRef.current += 1;
+    setFixes({});
+    setFixErrors({});
+    setLoadingId(null);
+    setCopiedId(null);
+  }, [sourceCode, smells]);
 
   const handleSuggestFix = async (smell: CodeSmell) => {
+    const version = versionRef.current;
     setLoadingId(smell.id);
     setFixErrors((prev) => ({ ...prev, [smell.id]: "" }));
 
@@ -45,14 +56,16 @@ export function SmellList({ sourceCode, smells }: SmellListProps) {
         throw new Error(data.error || "Failed to fetch AI suggestion.");
       }
 
+      if (versionRef.current !== version) return;
       setFixes((prev) => ({ ...prev, [smell.id]: data as RefactorSuggestion }));
     } catch (err) {
+      if (versionRef.current !== version) return;
       setFixErrors((prev) => ({
         ...prev,
         [smell.id]: err instanceof Error ? err.message : "Request failed.",
       }));
     } finally {
-      setLoadingId(null);
+      if (versionRef.current === version) setLoadingId(null);
     }
   };
 
@@ -154,7 +167,7 @@ export function SmellList({ sourceCode, smells }: SmellListProps) {
                 <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
                   {suggestion.explanation}
                 </p>
-                <pre className="overflow-x-auto rounded-lg border border-violet-200 bg-white p-3 font-mono text-xs text-emerald-700 dark:border-slate-800 dark:bg-slate-950 dark:text-emerald-300">
+                <pre className="whitespace-pre-wrap break-words rounded-lg border border-violet-200 bg-white p-3 font-mono text-xs text-emerald-700 dark:border-slate-800 dark:bg-slate-950 dark:text-emerald-300">
                   <code>{suggestion.refactoredCode}</code>
                 </pre>
               </div>

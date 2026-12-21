@@ -1,4 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
+import { format } from "prettier";
 
 export interface RefactorRequest {
   code: string;
@@ -30,6 +31,7 @@ export async function suggestRefactoring(
     `Detected smell: ${input.smellType} (Line ${input.line})`,
     `Issue detail: ${input.message}`,
     "Provide a concise explanation of why this smell hurts maintainability and a clean refactored version of the code.",
+    "Format refactoredCode as readable multi-line code: one statement per line, proper indentation, and real newline characters. Do not put the whole code on one line.",
     "",
     "Source code:",
     input.code,
@@ -78,5 +80,22 @@ export async function suggestRefactoring(
     throw new Error("AI response did not match expected RefactorResponse shape.");
   }
 
-  return parsed as RefactorResponse;
+  const result = parsed as RefactorResponse;
+  result.refactoredCode = await formatCode(result.refactoredCode);
+
+  return result;
+}
+
+// Make the AI output follow the same readable structure as the input code.
+async function formatCode(code: string): Promise<string> {
+  try {
+    return await format(code, {
+      parser: "typescript",
+      printWidth: 80,
+      semi: true,
+    });
+  } catch {
+    // If the snippet is not valid on its own, keep the original text.
+    return code;
+  }
 }
