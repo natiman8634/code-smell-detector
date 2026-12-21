@@ -64,7 +64,7 @@ export function SmellList({ sourceCode, smells }: SmellListProps) {
 
   if (smells.length === 0) {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 text-center shadow-sm shadow-emerald-100/60 dark:border-emerald-500/30 dark:bg-none dark:bg-emerald-500/10 dark:shadow-none">
+      <div className="rounded-xl border border-emerald-200 bg-linear-to-br from-emerald-50 to-white p-6 text-center shadow-sm shadow-emerald-100/60 dark:border-emerald-500/30 dark:bg-none dark:bg-emerald-500/10 dark:shadow-none">
         <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
           No code smells detected! Your code looks clean.
         </p>
@@ -109,7 +109,7 @@ export function SmellList({ sourceCode, smells }: SmellListProps) {
                   type="button"
                   onClick={() => handleSuggestFix(smell)}
                   disabled={isLoading}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-1 text-xs font-medium text-white hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-linear-to-r from-indigo-600 to-violet-600 px-3 py-1 text-xs font-medium text-white hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 transition cursor-pointer"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   {isLoading ? "Thinking..." : "Suggest Fix"}

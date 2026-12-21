@@ -16,7 +16,7 @@ export function SummaryCards({ result }: SummaryCardsProps) {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-      <div className="rounded-xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-4 shadow-sm shadow-emerald-100/60 dark:border-slate-800 dark:bg-none dark:bg-slate-900 dark:shadow-none">
+      <div className="rounded-xl border border-emerald-100 bg-linear-to-br from-emerald-50 to-white p-4 shadow-sm shadow-emerald-100/60 dark:border-slate-800 dark:bg-none dark:bg-slate-900 dark:shadow-none">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium uppercase tracking-wider text-emerald-700 dark:text-slate-400">
             Maintainability Score
@@ -29,7 +29,7 @@ export function SummaryCards({ result }: SummaryCardsProps) {
         </p>
       </div>
 
-      <div className="rounded-xl border border-amber-100 bg-gradient-to-br from-amber-50 to-white p-4 shadow-sm shadow-amber-100/60 dark:border-slate-800 dark:bg-none dark:bg-slate-900 dark:shadow-none">
+      <div className="rounded-xl border border-amber-100 bg-linear-to-br from-amber-50 to-white p-4 shadow-sm shadow-amber-100/60 dark:border-slate-800 dark:bg-none dark:bg-slate-900 dark:shadow-none">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium uppercase tracking-wider text-amber-700 dark:text-slate-400">
             Total Smells Detected
@@ -41,7 +41,7 @@ export function SummaryCards({ result }: SummaryCardsProps) {
         </p>
       </div>
 
-      <div className="rounded-xl border border-rose-100 bg-gradient-to-br from-rose-50 to-white p-4 shadow-sm shadow-rose-100/60 dark:border-slate-800 dark:bg-none dark:bg-slate-900 dark:shadow-none">
+      <div className="rounded-xl border border-rose-100 bg-linear-to-br from-rose-50 to-white p-4 shadow-sm shadow-rose-100/60 dark:border-slate-800 dark:bg-none dark:bg-slate-900 dark:shadow-none">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium uppercase tracking-wider text-rose-700 dark:text-slate-400">
             High Severity Issues

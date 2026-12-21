@@ -59,7 +59,7 @@ export function CodeEditor({
             type="button"
             onClick={onAnalyze}
             disabled={!code.trim() || isAnalyzing}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-indigo-300 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-40 dark:from-indigo-600 dark:to-violet-600 dark:shadow-none transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-linear-to-r from-indigo-600 to-violet-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-indigo-300 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-40 dark:from-indigo-600 dark:to-violet-600 dark:shadow-none transition cursor-pointer"
           >
             <Play className="h-3.5 w-3.5" />
             {isAnalyzing ? "Analyzing..." : "Analyze Code"}
