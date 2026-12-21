@@ -17,10 +17,10 @@ export function ScanHistory({ records, onSelectScan }: ScanHistoryProps) {
   if (records.length === 0) return null;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
+    <div className="rounded-xl border border-indigo-100 bg-white p-4 space-y-3 shadow-sm shadow-indigo-100/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
       <div className="flex items-center gap-2">
-        <History className="h-4 w-4 text-indigo-400" />
-        <h2 className="text-sm font-semibold text-slate-200">
+        <History className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
+        <h2 className="text-sm font-semibold text-indigo-900 dark:text-slate-200">
           Recent Scans ({records.length})
         </h2>
       </div>
@@ -31,17 +31,17 @@ export function ScanHistory({ records, onSelectScan }: ScanHistoryProps) {
             key={record.id}
             type="button"
             onClick={() => onSelectScan(record)}
-            className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950 px-3 py-2.5 text-left hover:border-indigo-500/50 transition cursor-pointer"
+            className="flex items-center justify-between rounded-lg border border-indigo-100 bg-indigo-50/60 px-3 py-2.5 text-left hover:border-indigo-400 hover:bg-indigo-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-indigo-500/50 dark:hover:bg-slate-950 transition cursor-pointer"
           >
             <div>
-              <p className="text-xs font-semibold text-white">
+              <p className="text-xs font-semibold text-slate-900 dark:text-white">
                 Score: {record.result.maintainabilityScore}/100
               </p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 {record.result.totalSmells} smells • {record.timestamp}
               </p>
             </div>
-            <span className="rounded bg-slate-800 px-2 py-0.5 text-[11px] text-indigo-300">
+            <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-medium text-indigo-700 dark:bg-slate-800 dark:text-indigo-300">
               Load
             </span>
           </button>
